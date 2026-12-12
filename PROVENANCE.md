@@ -66,10 +66,27 @@ git fetch /path/to/primehack primehack-master && git merge FETCH_HEAD
 
 ## Naming
 
-The package identity is `Name="PrimeHack.UWP"`, `Publisher="CN=PrimeHack"`, `Application Id="PrimeHack"`,
-`DisplayName="PrimeHack"` and the URI scheme is `primehack:`. It was renamed away from the upstream
-fork's Dolphin identity so the two can be installed side by side without sharing a package family or
-fighting over the `dolphin:` scheme.
+The package uses the identity assigned by Partner Center:
 
-Consequence for signing: any certificate used to sign this package must have the subject
-`CN=PrimeHack`, because the manifest publisher and the certificate subject have to match.
+| Field | Value |
+|---|---|
+| `Identity Name` | `PeterV.PrimeHack` |
+| `Publisher` | `CN=D2345E1D-E346-44D2-9606-50A7BA3AF5E1` |
+| `PublisherDisplayName` | `Peter V` |
+| Package Family Name | `PeterV.PrimeHack_yt2rj406wwjrj` |
+| Store ID | `9P7SHV4VZP29` |
+| `Application Id` | `PrimeHack` |
+| URI scheme | `primehack:` |
+
+It was renamed away from the upstream fork's Dolphin identity so this build installs side by side
+with a Dolphin UWP install instead of sharing a package family and claiming the `dolphin:` scheme.
+
+Consequences:
+
+- Any certificate used to **sideload** this package must have the subject
+  `CN=D2345E1D-E346-44D2-9606-50A7BA3AF5E1`, because the manifest publisher and the certificate subject
+  must match exactly. Store submissions are signed by Microsoft instead.
+- `Identity Version` must increase for every Store submission; the current value lives in
+  `Source/Core/DolphinUWP/Package.appxmanifest`.
+- Changing any identity field changes the Package Family Name, which moves the app's data directory
+  (`%LOCALAPPDATA%\Packages\<PFN>\LocalState`).

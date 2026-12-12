@@ -6,15 +6,15 @@
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
   IgnorableNamespaces="uap mp rescap">
   <Identity
-    Name="PrimeHack.UWP"
-    Publisher="CN=PrimeHack"
+    Name="PeterV.PrimeHack"
+    Publisher="CN=D2345E1D-E346-44D2-9606-50A7BA3AF5E1"
     Version="1.2.0.2" />
   <mp:PhoneIdentity
     PhoneProductId="6afd83e2-8b3b-4032-b819-193edeea971b"
     PhonePublisherId="00000000-0000-0000-0000-000000000000" />
   <Properties>
     <DisplayName>PrimeHack</DisplayName>
-    <PublisherDisplayName>PrimeHack</PublisherDisplayName>
+    <PublisherDisplayName>Peter V</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
   <Dependencies>

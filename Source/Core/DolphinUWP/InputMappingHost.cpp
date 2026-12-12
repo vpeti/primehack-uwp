@@ -187,6 +187,10 @@ constexpr std::array GAMECUBE_GROUPS{
     GroupMapping{"", "Triggers", "Triggers", InputControlKind::Trigger},
     GroupMapping{"", "D-Pad", "D-Pad", InputControlKind::Button},
     GroupMapping{"", "Triforce", "Triforce", InputControlKind::Button},
+    // PrimeHack: several groups share the "PrimeHack" name, so one mapping exposes all of their
+    // inputs (beams, visors, spring ball, modes). Their settings are not inputs and are skipped.
+    GroupMapping{"", "PrimeHack", "PrimeHack", InputControlKind::Button},
+    GroupMapping{"", "Camera Control", "Camera", InputControlKind::Axis},
 };
 
 constexpr std::array GBA_GROUPS{
@@ -206,6 +210,8 @@ constexpr std::array WII_REMOTE_GROUPS{
     GroupMapping{"", "Swing", "Swing", InputControlKind::Accelerometer},
     GroupMapping{"", "Shake", "Shake", InputControlKind::Accelerometer},
     GroupMapping{"", "Tilt", "Tilt", InputControlKind::Gyroscope},
+    GroupMapping{"", "PrimeHack", "PrimeHack", InputControlKind::Button},
+    GroupMapping{"", "Camera Control", "Camera", InputControlKind::Axis},
 };
 
 constexpr std::array NUNCHUK_GROUPS{
@@ -219,6 +225,8 @@ constexpr std::array NUNCHUK_GROUPS{
     GroupMapping{"Nunchuk", "Shake", "Nunchuk Shake", InputControlKind::Accelerometer},
     GroupMapping{"", "Tilt", "Tilt", InputControlKind::Gyroscope},
     GroupMapping{"Nunchuk", "Tilt", "Nunchuk Tilt", InputControlKind::Gyroscope},
+    GroupMapping{"", "PrimeHack", "PrimeHack", InputControlKind::Button},
+    GroupMapping{"", "Camera Control", "Camera", InputControlKind::Axis},
 };
 
 constexpr std::array CLASSIC_GROUPS{
@@ -227,6 +235,8 @@ constexpr std::array CLASSIC_GROUPS{
     GroupMapping{"Classic", "Right Stick", "Right Stick", InputControlKind::Axis},
     GroupMapping{"Classic", "Triggers", "Triggers", InputControlKind::Trigger},
     GroupMapping{"Classic", "D-Pad", "D-Pad", InputControlKind::Button},
+    GroupMapping{"", "PrimeHack", "PrimeHack", InputControlKind::Button},
+    GroupMapping{"", "Camera Control", "Camera", InputControlKind::Axis},
 };
 
 constexpr std::array GUITAR_GROUPS{
@@ -310,6 +320,11 @@ constexpr std::array GAMECUBE_GAMEPAD{
     Binding{"C-Stick/Down", "`Right Y-`"},
     Binding{"C-Stick/Left", "`Right X-`"},
     Binding{"C-Stick/Right", "`Right X+`"},
+    // PrimeHack drives the camera from the right stick; the C-Stick stays available for the game.
+    Binding{"Camera Control/Up", "`Right Y+`"},
+    Binding{"Camera Control/Down", "`Right Y-`"},
+    Binding{"Camera Control/Left", "`Right X-`"},
+    Binding{"Camera Control/Right", "`Right X+`"},
     Binding{"Triggers/L", "`Trigger L`| `Bumper L`"},
     Binding{"Triggers/R", "`Trigger R`"},
     Binding{"Triggers/L-Analog", "`Trigger L`"},
@@ -348,6 +363,10 @@ constexpr std::array WII_REMOTE_GAMEPAD{
     Binding{"Shake/Y", "`Button X`"},
     Binding{"Shake/Z", "`Button X`"},
     Binding{"Tilt/Forward", "`Left Y+`"},
+    Binding{"Camera Control/Up", "`Right Y+`"},
+    Binding{"Camera Control/Down", "`Right Y-`"},
+    Binding{"Camera Control/Left", "`Right X-`"},
+    Binding{"Camera Control/Right", "`Right X+`"},
     Binding{"Tilt/Backward", "`Left Y-`"},
     Binding{"Tilt/Left", "`Left X-`"},
     Binding{"Tilt/Right", "`Left X+`"},
@@ -414,6 +433,10 @@ constexpr std::array CLASSIC_GAMEPAD{
     Binding{"Classic/Right Stick/Down", "`Right Y-`"},
     Binding{"Classic/Right Stick/Left", "`Right X-`"},
     Binding{"Classic/Right Stick/Right", "`Right X+`"},
+    Binding{"Camera Control/Up", "`Right Y+`"},
+    Binding{"Camera Control/Down", "`Right Y-`"},
+    Binding{"Camera Control/Left", "`Right X-`"},
+    Binding{"Camera Control/Right", "`Right X+`"},
     Binding{"Classic/Triggers/L", "`Bumper L`"},
     Binding{"Classic/Triggers/R", "`Bumper R`"},
     Binding{"Classic/Triggers/L-Analog", "`Bumper L`"},

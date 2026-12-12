@@ -360,6 +360,7 @@ SettingsPages::~SettingsPages() = default;
 std::vector<UwpImGuiFrontend::SettingsExtensionPage> SettingsPages::BuildSettingsPages()
 {
   return {
+      {"metroid-prime", "Metroid Prime", true, [this] { DrawPrimeHack(); }},
       {"dolphin-general", "General", true, [this] { DrawGeneral(); }},
       {"dolphin-osd", "On-Screen Display", true, [this] { DrawOnScreenDisplay(); }},
       {"dolphin-gamecube", "GameCube", true, [this] { DrawGameCube(); }},
@@ -1107,6 +1108,17 @@ void SettingsPages::DrawCustomRTC()
   Config::SetBaseOrCurrent(Config::MAIN_CUSTOM_RTC_VALUE,
                            static_cast<u32>(value.time_since_epoch().count()));
   m_dirty = true;
+}
+
+void SettingsPages::DrawPrimeHack()
+{
+  SectionTitle("Metroid Prime");
+  m_dirty |= Toggle("Enable PrimeHack", Config::PRIMEHACK_ENABLE);
+  ShellWidgets::HintText("Drives the camera, beams, visors and spring ball from the controller "
+                         "instead of the game's own input handling. Applies to Prime, Echoes and "
+                         "Corruption, including the Trilogy disc.");
+  ShellWidgets::HintText("Camera, beams, visors and spring ball are mapped on the controller "
+                         "mapping screen, in the PrimeHack and Camera rows.");
 }
 
 void SettingsPages::DrawAbout()

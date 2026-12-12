@@ -73,6 +73,7 @@ private:
   void DrawOnScreenDisplay();
   void DrawGameCube();
   void DrawWii();
+  void DrawPrimeHack();
   void DrawAudio();
   void DrawAchievements();
   void DrawPaths();

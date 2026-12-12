@@ -82,7 +82,7 @@ DWORD WINAPI WriteDumpThread(LPVOID parameter)
 void WriteReport(const std::wstring& path, std::string_view reason, EXCEPTION_POINTERS* pointers)
 {
   const u64 image_base = reinterpret_cast<u64>(&__ImageBase);
-  std::string report = fmt::format("Dolphin {}\n{}\nDolphinUWP.exe at 0x{:x}\n",
+  std::string report = fmt::format("PrimeHack {}\n{}\nDolphinUWP.exe at 0x{:x}\n",
                                    Common::GetScmDescStr(), reason, image_base);
   if (pointers && pointers->ExceptionRecord)
   {

@@ -1219,7 +1219,7 @@ std::optional<bool> EmulationSession::DrawPrompt(const PromptService::Prompt& pr
     draw->ChannelsSplit(2);
     draw->ChannelsSetCurrent(1);
 
-    UwpImGuiFrontend::SectionTitle(prompt.caption.empty() ? "Dolphin" : prompt.caption.c_str());
+    UwpImGuiFrontend::SectionTitle(prompt.caption.empty() ? "PrimeHack" : prompt.caption.c_str());
     ImGui::PushStyleColor(ImGuiCol_Text, theme.textPrimary);
     ImGui::PushTextWrapPos(0.0f);
     const std::string_view text = Translation::Translate(prompt.text);

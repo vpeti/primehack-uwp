@@ -708,7 +708,7 @@ void FrontendHost::DrawModal()
     if (prompt)
     {
       ImGui::PushID(static_cast<int>(prompt->id));
-      Frontend::SectionTitle(prompt->caption.empty() ? "Dolphin" : prompt->caption.c_str());
+      Frontend::SectionTitle(prompt->caption.empty() ? "PrimeHack" : prompt->caption.c_str());
       ImGui::TextWrapped("%s", prompt->text.c_str());
       ImGui::Spacing();
       std::optional<bool> answer;

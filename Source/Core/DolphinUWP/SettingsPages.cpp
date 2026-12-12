@@ -1111,7 +1111,7 @@ void SettingsPages::DrawCustomRTC()
 
 void SettingsPages::DrawAbout()
 {
-  SectionTitle("Dolphin");
+  SectionTitle("PrimeHack");
   ShellWidgets::ValueRow("version", "Version", Common::GetScmDescStr());
   ShellWidgets::ValueRow("branch", "Branch", Common::GetScmBranchStr());
   ShellWidgets::ValueRow("revision", "Revision", Common::GetScmRevGitStr());
@@ -1128,7 +1128,8 @@ void SettingsPages::DrawAbout()
   ShellWidgets::ValueRow("device", "Device", Common::UWP::IsXboxConsole() ? "Xbox" : "Windows");
 
   SectionTitle("License");
-  ShellWidgets::HintText("Dolphin is a free and open-source GameCube and Wii emulator, licensed "
+  ShellWidgets::HintText("PrimeHack is a modified version of the Dolphin emulator that adds "
+                         "Metroid Prime support. It is free and open-source software, licensed "
                          "under the GNU General Public License version 2 or later. The licenses of "
                          "the third-party components are included with the app.");
   ShellWidgets::HintText("This software should not be used to play games you do not legally own.");

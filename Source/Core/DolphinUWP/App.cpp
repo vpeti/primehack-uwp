@@ -374,7 +374,7 @@ private:
       throw std::runtime_error("The Direct3D 11 interface renderer could not be created");
 
     UwpImGuiFrontend::InitializeNativeTextInput({
-        .contextName = "Dolphin",
+        .contextName = "PrimeHack",
         .setInputCapture = [this](bool active) { m_text_capture = active; },
         .log = [this](UwpImGuiFrontend::LogLevel level,
                       std::string_view message) { m_frontend_host.Log(level, message); },

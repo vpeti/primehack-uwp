@@ -37,7 +37,7 @@ SystemPrompts::Operation SystemPrompts::Show(const PromptService::Prompt& prompt
       return winrt::to_hstring(Translation::Translate(text));
     };
     MessageDialog dialog(translate(prompt.text),
-                         translate(prompt.caption.empty() ? "Dolphin" : prompt.caption));
+                         translate(prompt.caption.empty() ? "PrimeHack" : prompt.caption));
     if (prompt.question)
     {
       dialog.Commands().Append(UICommand(translate("Yes"), nullptr, winrt::box_value(ANSWER_YES)));

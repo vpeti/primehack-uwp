@@ -345,7 +345,7 @@ void DiscToolsPage::Convert()
   }
   if (m_game->IsNKit())
   {
-    warnings.emplace_back("Dolphin can't convert NKit files to non-NKit files. Converting an "
+    warnings.emplace_back("PrimeHack can't convert NKit files to non-NKit files. Converting an "
                           "NKit file results in another NKit file.");
   }
   if (m_delete_original)

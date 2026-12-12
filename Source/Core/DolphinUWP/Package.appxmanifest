@@ -6,15 +6,15 @@
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
   IgnorableNamespaces="uap mp rescap">
   <Identity
-    Name="DolphinEmulator.DolphinUWP"
-    Publisher="CN=Dolphin Emulator Project"
+    Name="PrimeHack.UWP"
+    Publisher="CN=PrimeHack"
     Version="1.2.0.2" />
   <mp:PhoneIdentity
     PhoneProductId="6afd83e2-8b3b-4032-b819-193edeea971b"
     PhonePublisherId="00000000-0000-0000-0000-000000000000" />
   <Properties>
-    <DisplayName>Dolphin</DisplayName>
-    <PublisherDisplayName>Dolphin Emulator Project</PublisherDisplayName>
+    <DisplayName>PrimeHack</DisplayName>
+    <PublisherDisplayName>PrimeHack</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
   <Dependencies>
@@ -32,22 +32,22 @@
   </Resources>
   <Applications>
     <Application
-      Id="Dolphin"
+      Id="PrimeHack"
       Executable="$targetnametoken$.exe"
       EntryPoint="DolphinUWP.App">
       <uap:VisualElements
-        DisplayName="Dolphin"
-        Description="GameCube and Wii emulator"
+        DisplayName="PrimeHack"
+        Description="Metroid Prime with PrimeHack features"
         Square150x150Logo="Assets\Square150x150Logo.png"
         Square44x44Logo="Assets\Square44x44Logo.png"
         BackgroundColor="#1B1D23">
-        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" ShortName="Dolphin" />
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" ShortName="PrimeHack" />
         <uap:SplashScreen Image="Assets\SplashScreen.png" BackgroundColor="#1B1D23" />
       </uap:VisualElements>
       <Extensions>
         <uap:Extension Category="windows.protocol">
-          <uap:Protocol Name="dolphin">
-            <uap:DisplayName>Dolphin</uap:DisplayName>
+          <uap:Protocol Name="primehack">
+            <uap:DisplayName>PrimeHack</uap:DisplayName>
           </uap:Protocol>
         </uap:Extension>
       </Extensions>

@@ -66,6 +66,10 @@ git fetch /path/to/primehack primehack-master && git merge FETCH_HEAD
 
 ## Naming
 
-The package identity inherits `Publisher="CN=Dolphin Emulator Project"` and `DisplayName="Dolphin"`
-from the upstream fork. That is a trademark question rather than a licensing one, and it should be
-decided before any public or store distribution.
+The package identity is `Name="PrimeHack.UWP"`, `Publisher="CN=PrimeHack"`, `Application Id="PrimeHack"`,
+`DisplayName="PrimeHack"` and the URI scheme is `primehack:`. It was renamed away from the upstream
+fork's Dolphin identity so the two can be installed side by side without sharing a package family or
+fighting over the `dolphin:` scheme.
+
+Consequence for signing: any certificate used to sign this package must have the subject
+`CN=PrimeHack`, because the manifest publisher and the certificate subject have to match.

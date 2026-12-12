@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// From PrimeHack (https://github.com/shiiion/dolphin); see PROVENANCE.md
+
 #include "Core/PrimeHack/Mods/Noclip.h"
 
 #include "Core/PrimeHack/GuestAllocator.h"

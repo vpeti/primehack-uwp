@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// From PrimeHack (https://github.com/shiiion/dolphin); see PROVENANCE.md
+
 #include "InputCommon/ControllerEmu/ControlGroup/PrimeHackModes.h"
 #include "InputCommon/ControllerInterface/ControllerInterface.h"
 

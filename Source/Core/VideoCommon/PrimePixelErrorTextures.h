@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// From PrimeHack (https://github.com/shiiion/dolphin); see PROVENANCE.md
+
 // This contains the hash names for each culprit causing the infamous pixel glitch.
 // These textures will be made transparent when detected in the TextureCacheBase.
 

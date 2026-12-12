@@ -204,7 +204,13 @@ constexpr std::array<const char*, NUM_HOTKEYS> s_hotkey_labels{{
 #endif
 
     _trans("Show Skylanders Portal"),
-    _trans("Show Infinity Base")
+    _trans("Show Infinity Base"),
+
+    _trans("Toggle Noclip"),
+    _trans("Toggle Invulnerability"),
+    _trans("Toggle Skippable Cutscenes"),
+    _trans("Toggle Dashing Restoration"),
+    _trans("Toggle Lock Camera In Motion Puzzles"),
 }};
 // clang-format on
 static_assert(NUM_HOTKEYS == s_hotkey_labels.size(), "Wrong count of hotkey_labels");
@@ -336,7 +342,9 @@ constexpr std::array<HotkeyGroupInfo, NUM_HOTKEY_GROUPS> s_groups_info = {
      // Moves a player's controls between the game and the GBA screens.
      {_trans("GBA Controls"), HK_GBA_SWITCH_CONTROLS_1, HK_GBA_SWITCH_CONTROLS_4, true},
 #endif
-     {_trans("USB Emulation Devices"), HK_SKYLANDERS_PORTAL, HK_INFINITY_BASE}}};
+     {_trans("USB Emulation Devices"), HK_SKYLANDERS_PORTAL, HK_INFINITY_BASE},
+     {_trans("PrimeHack Cheats"), HK_NOCLIP_TOGGLE, HK_RESTORE_DASHING},
+     {_trans("PrimeHack Graphics"), HK_MOTION_LOCK, HK_MOTION_LOCK}}};
 
 HotkeyManager::HotkeyManager()
 {
@@ -443,11 +451,6 @@ void HotkeyManager::LoadDefaults(const ControllerInterface& ciface)
   set_key_expression(HK_WIIMOTE3_CONNECT, hotkey_string({"Alt", "F7"}));
   set_key_expression(HK_WIIMOTE4_CONNECT, hotkey_string({"Alt", "F8"}));
   set_key_expression(HK_BALANCEBOARD_CONNECT, hotkey_string({"Alt", "F9"}));
-#ifdef _WIN32
-  set_key_expression(HK_TOGGLE_THROTTLE, "TAB");
-#else
-  set_key_expression(HK_TOGGLE_THROTTLE, "Tab");
-#endif
 
   // Savestates
   for (int i = 0; i < 8; i++)

@@ -84,6 +84,7 @@ private:
   {
     Main,
     Cheats,
+    PrimeHack,
     GraphicsMods,
     Skylanders,
     Infinity,

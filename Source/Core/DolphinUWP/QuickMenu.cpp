@@ -271,6 +271,8 @@ std::vector<QuickMenu::Row> QuickMenu::BuildRows()
     rows.push_back(
         {"free-look", "Free Look", OnOff(Config::Get(Config::FREE_LOOK_ENABLED)), !hardcore});
     rows.push_back({"cheats", "Cheats", OnOff(Config::AreCheatsEnabled()), !hardcore});
+    rows.push_back(
+        {"primehack", "Metroid Prime", OnOff(Config::Get(Config::PRIMEHACK_ENABLE)), !hardcore});
     rows.push_back({"graphics-mods", "Graphics Mods", OnOff(Config::Get(Config::GFX_MODS_ENABLE))});
     if (Config::Get(Config::MAIN_EMULATE_SKYLANDER_PORTAL))
       rows.push_back({"skylanders", "Skylanders Portal"});
@@ -327,6 +329,36 @@ std::vector<QuickMenu::Row> QuickMenu::BuildRows()
     }
     if (m_cheats.gecko.empty() && m_cheats.action_replay.empty())
       rows.push_back({"cheats-none", "There are no codes for this game", {}, false});
+    break;
+  }
+  case Page::PrimeHack:
+  {
+    const bool cheats =
+        Config::AreCheatsEnabled() && !AchievementManager::GetInstance().IsHardcoreModeActive();
+    rows.push_back(
+        {"ph-enabled", "PrimeHack", OnOff(Config::Get(Config::PRIMEHACK_ENABLE)), true});
+    rows.push_back({"ph-noclip", "Noclip", OnOff(Config::Get(Config::PRIMEHACK_NOCLIP)), cheats});
+    rows.push_back(
+        {"ph-invulnerability", "Invulnerability", OnOff(Config::Get(Config::PRIMEHACK_INVULNERABILITY)),
+         cheats});
+    rows.push_back({"ph-cutscenes", "Skippable cutscenes",
+                    OnOff(Config::Get(Config::PRIMEHACK_SKIPPABLE_CUTSCENES)), cheats});
+    rows.push_back({"ph-dashing", "Restore scan dashing",
+                    OnOff(Config::Get(Config::PRIMEHACK_RESTORE_SCANDASH)), cheats});
+    rows.push_back(
+        {"ph-anybeam", "Doors open with any beam", OnOff(Config::Get(Config::PRIMEHACK_ANYBEAM_DOOR)),
+         cheats});
+    rows.push_back({"ph-hypermode", "Unlock Hypermode", OnOff(Config::Get(Config::PRIMEHACK_UNLOCK_HYPERMODE)),
+                    cheats});
+    rows.push_back({"ph-hudmemo", "Hide HUD memo popups", OnOff(Config::Get(Config::PRIMEHACK_DISABLE_HUDMEMO)),
+                    cheats});
+    rows.push_back(
+        {"ph-vouchers", "Convert Friend Vouchers", OnOff(Config::Get(Config::PRIMEHACK_FRIENDVOUCHERS)),
+         cheats});
+    rows.push_back(
+        {"ph-portal", "Skip Dark Portal", OnOff(Config::Get(Config::PRIMEHACK_SKIPMP2_PORTAL)), cheats});
+    if (!cheats)
+      rows.push_back({"ph-hint", "Enable cheats to change these", {}, false});
     break;
   }
   case Page::GraphicsMods:
@@ -643,6 +675,9 @@ UwpImGuiFrontend::QuickMenuModel QuickMenu::BuildModel()
     break;
   case Page::Cheats:
     model.title = "Cheats";
+    break;
+  case Page::PrimeHack:
+    model.title = "Metroid Prime";
     break;
   case Page::GraphicsMods:
     model.title = "Graphics Mods";
@@ -976,6 +1011,8 @@ QuickMenu::Effect QuickMenu::ActivateMain(const std::string& id)
     Toggle(Config::FREE_LOOK_ENABLED);
   else if (id == "cheats")
     return OpenPage(Page::Cheats);
+  else if (id == "primehack")
+    return OpenPage(Page::PrimeHack);
   else if (id == "graphics-mods")
     return OpenPage(Page::GraphicsMods);
   else if (id == "skylanders")
@@ -1043,6 +1080,28 @@ QuickMenu::Effect QuickMenu::Activate(size_t row)
       m_cheats.Save();
       m_cheats.ApplyToRunningGame();
     }
+    return Effect::None;
+  case Page::PrimeHack:
+    if (id == "ph-enabled")
+      Toggle(Config::PRIMEHACK_ENABLE);
+    else if (id == "ph-noclip")
+      Toggle(Config::PRIMEHACK_NOCLIP);
+    else if (id == "ph-invulnerability")
+      Toggle(Config::PRIMEHACK_INVULNERABILITY);
+    else if (id == "ph-cutscenes")
+      Toggle(Config::PRIMEHACK_SKIPPABLE_CUTSCENES);
+    else if (id == "ph-dashing")
+      Toggle(Config::PRIMEHACK_RESTORE_SCANDASH);
+    else if (id == "ph-anybeam")
+      Toggle(Config::PRIMEHACK_ANYBEAM_DOOR);
+    else if (id == "ph-hypermode")
+      Toggle(Config::PRIMEHACK_UNLOCK_HYPERMODE);
+    else if (id == "ph-hudmemo")
+      Toggle(Config::PRIMEHACK_DISABLE_HUDMEMO);
+    else if (id == "ph-vouchers")
+      Toggle(Config::PRIMEHACK_FRIENDVOUCHERS);
+    else if (id == "ph-portal")
+      Toggle(Config::PRIMEHACK_SKIPMP2_PORTAL);
     return Effect::None;
   case Page::GraphicsMods:
     if (id == "mods-enabled")

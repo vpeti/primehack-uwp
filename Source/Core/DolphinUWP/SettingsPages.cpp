@@ -381,6 +381,7 @@ UwpImGuiFrontend::GraphicsViewModel SettingsPages::BuildGraphicsModel()
       {"enhancements", "Enhancements", true, [this] { DrawEnhancements(); }},
       {"stereoscopy", "Stereoscopy", true, [this] { DrawStereoscopy(); }},
       {"hacks", "Hacks", true, [this] { DrawHacks(); }},
+      {"primehack", "Metroid Prime", true, [this] { DrawGraphicsPrimeHack(); }},
       {"advanced", "Advanced", true, [this] { DrawGraphicsAdvanced(); }},
   };
   return model;
@@ -1533,6 +1534,30 @@ void SettingsPages::DrawHacks()
   m_dirty |= Toggle("Vertex rounding", Config::GFX_HACK_VERTEX_ROUNDING);
   m_dirty |= Toggle("VBI skip", Config::GFX_HACK_VI_SKIP);
   m_dirty |= Toggle("Save texture cache to state", Config::GFX_SAVE_TEXTURE_CACHE_TO_STATE);
+}
+
+void SettingsPages::DrawGraphicsPrimeHack()
+{
+  SectionTitle("Camera");
+  m_dirty |= Toggle("Override field of view", Config::FOV_ENABLE);
+  m_dirty |= IntegerSlider("Field of view", Config::FOV, 45, 120);
+  m_dirty |= Toggle("Auto arm reposition", Config::TOGGLE_ARM_REPOSITION);
+
+  SectionTitle("Post-processing");
+  m_dirty |= Toggle("Disable bloom", Config::DISABLE_BLOOM);
+  m_dirty |= Toggle("Reduce bloom", Config::REDUCE_BLOOM);
+  m_dirty |= IntegerSlider("Bloom intensity", Config::BLOOM_INTENSITY, 0, 100);
+  m_dirty |= Toggle("Auto fog toggle (Corruption)", Config::AUTO_FOG_TOGGLE_MP3);
+
+  SectionTitle("Rendering");
+  m_dirty |= Toggle("Auto EFB (scan visor)", Config::AUTO_EFB);
+  m_dirty |= Toggle("Disable culling", Config::TOGGLE_CULLING);
+  m_dirty |= Toggle("Secondary gun effects", Config::ENABLE_SECONDARY_GUNFX);
+
+  SectionTitle("Crosshair");
+  m_dirty |= Toggle("Show GameCube crosshair", Config::GC_SHOW_CROSSHAIR);
+  ShellWidgets::HintText("The crosshair and the GameCube beam effects only apply to the GameCube "
+                         "versions of Prime and Echoes.");
 }
 
 void SettingsPages::DrawGraphicsAdvanced()

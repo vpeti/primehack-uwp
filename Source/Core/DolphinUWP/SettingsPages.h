@@ -86,6 +86,7 @@ private:
   void DrawColorCorrection();
   void DrawStereoscopy();
   void DrawHacks();
+  void DrawGraphicsPrimeHack();
   void DrawGraphicsAdvanced();
 
   ActionHandler m_action;

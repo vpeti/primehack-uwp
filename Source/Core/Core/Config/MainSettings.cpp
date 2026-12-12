@@ -258,7 +258,7 @@ const Info<std::string> MAIN_GPU_DETERMINISM_MODE{{System::Main, "Core", "GPUDet
 const Info<s32> MAIN_OVERRIDE_BOOT_IOS{{System::Main, "Core", "OverrideBootIOS"}, -1};
 
 // PrimeHack
-const Info<bool> PRIMEHACK_ENABLE{{System::Main, "Core", "EnablePrimeHack"}, true};
+const Info<bool> PRIMEHACK_ENABLE{{System::Main, "Core", "EnablePrimeHack"}, false};
 const Info<bool> PRIMEHACK_INITIAL_RUN{{System::Main, "Core", "InitialPrimeHackRun"}, false};
 const Info<bool> PRIMEHACK_PROMPT_TAB{{System::Main, "Core", "PromptPrimeHackTab"}, false};
 
